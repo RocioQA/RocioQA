@@ -1,0 +1,42 @@
+name: Update profile cards
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 7 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Generate GitHub stats
+        uses: readme-tools/github-readme-stats-action@724e3a28206c2467298299ee29ae20bde310a383
+        with:
+          card: stats
+          options: username=RocioQA&show_icons=true&theme=dark&background=000000&locale=en
+          path: profile/stats.svg
+          fail_on_error: 'true'
+      - name: Generate top languages
+        uses: readme-tools/github-readme-stats-action@724e3a28206c2467298299ee29ae20bde310a383
+        with:
+          card: top-langs
+          options: username=RocioQA&show_icons=true&theme=dark&background=000000&locale=en
+          path: profile/top-langs.svg
+          fail_on_error: 'true'
+      - name: Commit updated cards
+        run: |
+          git add profile/stats.svg profile/top-langs.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update profile cards"
+          git pull --rebase origin main
+          git push origin HEAD:main
