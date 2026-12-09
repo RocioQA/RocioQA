@@ -58,8 +58,8 @@
 
 <h2 align="left"> <img src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzE0aHJtbWJjZjk0YWEwd2hoZGR0cXQwYXhxOG40cnZ6OXF2MXowYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/8m4gPv1UFz1jmiCtKd/giphy.gif" width="25"> My Stats:</h2>
 <div align="center" &nbsp>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=rocioqa&show_icons=true&theme=dark&background=000000&locale=en" alt="rocioqa"/>
+  <img src="./profile/top-langs.svg" alt="Most used languages on GitHub"/>
 </div>&nbsp;
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=rocioqa&show_icons=true&theme=dark&background=000000&locale=en" alt="rocioqa" />
+  <img src="./profile/stats.svg" alt="RocioQA GitHub statistics" />
 </div>
